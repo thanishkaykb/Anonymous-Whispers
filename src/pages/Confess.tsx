@@ -27,14 +27,6 @@ const Confess = () => {
     const trimmedContent = content.trim();
     if (!trimmedContent) return;
     
-    if (trimmedContent.length > 500) {
-      toast({
-        title: "Too long",
-        description: "Keep your secret under 500 characters.",
-        variant: "destructive",
-      });
-      return;
-    }
 
     setIsSubmitting(true);
 
@@ -118,12 +110,8 @@ const Confess = () => {
               onChange={(e) => setContent(e.target.value)}
               placeholder="What's your secret?..."
               className="min-h-[200px] bg-secondary/50 border-border/50 resize-none text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/50 focus-visible:border-primary/50 text-lg"
-              maxLength={500}
             />
-            <div className="flex items-center justify-between mt-4">
-              <span className="text-xs text-muted-foreground font-mono">
-                {content.length}/500
-              </span>
+            <div className="flex items-center justify-end mt-4">
               <Button 
                 type="submit" 
                 disabled={!content.trim() || isSubmitting}
