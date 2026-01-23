@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      replies: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          secret_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          secret_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          secret_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "replies_secret_id_fkey"
+            columns: ["secret_id"]
+            isOneToOne: false
+            referencedRelation: "secrets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       secrets: {
         Row: {
           content: string
