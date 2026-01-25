@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Ghost, PenLine, LogOut, Loader2, User } from "lucide-react";
+import { Ghost, PenLine, LogOut, Loader2, User, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatDistanceToNow } from "date-fns";
@@ -25,20 +25,20 @@ const Feed = () => {
     }
   }, [user, authLoading, navigate]);
 
+  const fetchSecrets = async () => {
+    const { data } = await supabase
+      .from("secrets")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (data) {
+      setSecrets(data);
+    }
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    const fetchSecrets = async () => {
-      const { data } = await supabase
-        .from("secrets")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-      if (data) {
-        setSecrets(data);
-      }
-      setIsLoading(false);
-    };
-
     fetchSecrets();
 
     // Subscribe to realtime
@@ -65,6 +65,10 @@ const Feed = () => {
   const handleSignOut = async () => {
     await signOut();
     navigate("/");
+  };
+
+  const handleRefresh = () => {
+    fetchSecrets();
   };
 
   if (authLoading || isLoading) {
@@ -100,6 +104,12 @@ const Feed = () => {
         >
           <User className="w-5 h-5 text-primary" />
         </Link>
+        <button 
+          onClick={handleRefresh}
+          className="glass-card rounded-full p-3 hover:bg-primary/20 transition-colors"
+        >
+          <RefreshCw className="w-5 h-5 text-primary" />
+        </button>
         <button 
           onClick={handleSignOut}
           className="glass-card rounded-full p-3 hover:bg-destructive/20 transition-colors"
