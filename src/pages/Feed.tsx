@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Ghost, PenLine, LogOut, Loader2 } from "lucide-react";
+import { Ghost, PenLine, LogOut, Loader2, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatDistanceToNow } from "date-fns";
@@ -93,6 +93,12 @@ const Feed = () => {
           className="glass-card rounded-full p-3 hover:bg-primary/20 transition-colors"
         >
           <PenLine className="w-5 h-5 text-primary" />
+        </Link>
+        <Link 
+          to="/my-posts" 
+          className="glass-card rounded-full p-3 hover:bg-primary/20 transition-colors"
+        >
+          <User className="w-5 h-5 text-primary" />
         </Link>
         <button 
           onClick={handleSignOut}

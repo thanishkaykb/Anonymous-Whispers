@@ -32,6 +32,7 @@ const Confess = () => {
 
     const { error } = await supabase.from("secrets").insert({
       content: trimmedContent,
+      user_id: user?.id,
     });
 
     setIsSubmitting(false);
