@@ -11,6 +11,7 @@ interface Secret {
   id: string;
   content: string;
   created_at: string;
+  user_id: string | null;
 }
 
 const Feed = () => {
@@ -156,7 +157,7 @@ const Feed = () => {
                     <span className="text-xs text-muted-foreground font-mono mt-3 block">
                       {formatDistanceToNow(new Date(secret.created_at), { addSuffix: true })}
                     </span>
-                    <ReplySection secretId={secret.id} />
+                    <ReplySection secretId={secret.id} secretOwnerId={secret.user_id} />
                   </div>
                 </div>
               </div>
