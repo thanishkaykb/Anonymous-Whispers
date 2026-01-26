@@ -41,18 +41,21 @@ export type Database = {
           created_at: string
           id: string
           secret_id: string
+          user_id: string | null
         }
         Insert: {
           content: string
           created_at?: string
           id?: string
           secret_id: string
+          user_id?: string | null
         }
         Update: {
           content?: string
           created_at?: string
           id?: string
           secret_id?: string
+          user_id?: string | null
         }
         Relationships: [
           {
